@@ -1,0 +1,56 @@
+# MLflow Configuration
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "customer_churn_prediction"
+  artifact_root: "./mlruns"
+  
+  # Model registry settings
+  registry:
+    model_name: "churn_prediction_model"
+    version_stage: "Production"
+  
+  # Experiment tracking
+  tracking:
+    log_models: true
+    log_artifacts: true
+    log_metrics: true
+    log_params: true
+    
+  # Artifact storage
+  artifacts:
+    model_path: "models/"
+    data_path: "data/"
+    plots_path: "plots/"
+    
+  # Model deployment
+  deployment:
+    model_uri: "models:/churn_prediction_model/Production"
+    target_uri: "http://localhost:5000"
+    
+# Experiment settings
+experiment:
+  name: "customer_churn_prediction"
+  description: "Customer churn prediction using various ML algorithms"
+  tags:
+    project: "churn_prediction"
+    team: "data_science"
+    version: "1.0"
+    
+# Model comparison settings
+comparison:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "roc_auc"
+  baseline_model: "logistic_regression"
+  
+# Hyperparameter optimization
+optimization:
+  method: "optuna"
+  n_trials: 50
+  timeout: 3600  # seconds
+  direction: "maximize"
+  metric: "roc_auc"
+

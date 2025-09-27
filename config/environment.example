@@ -1,0 +1,68 @@
+# Environment Configuration for Customer Churn Prediction System
+
+# Application Settings
+ENVIRONMENT=development
+DEBUG=true
+LOG_LEVEL=INFO
+
+# Database Configuration
+DATABASE_URL=postgresql://churn_user:churn_password@localhost:5432/churn_db
+REDIS_URL=redis://localhost:6379
+
+# MLflow Configuration
+MLFLOW_TRACKING_URI=http://localhost:5000
+MLFLOW_EXPERIMENT_NAME=customer_churn_prediction
+
+# Cloud Storage Configuration
+# AWS S3
+AWS_ACCESS_KEY_ID=your_access_key_here
+AWS_SECRET_ACCESS_KEY=your_secret_key_here
+AWS_S3_BUCKET=your-bucket-name
+AWS_REGION=us-west-2
+
+# Azure Blob Storage
+AZURE_STORAGE_ACCOUNT=your_storage_account
+AZURE_STORAGE_KEY=your_storage_key
+AZURE_CONTAINER_NAME=your_container_name
+
+# Google Cloud Storage
+GCP_PROJECT_ID=your_project_id
+GCP_BUCKET_NAME=your_bucket_name
+GOOGLE_APPLICATION_CREDENTIALS=path/to/service-account-key.json
+
+# API Configuration
+API_HOST=0.0.0.0
+API_PORT=8000
+API_WORKERS=4
+
+# Model Configuration
+MODEL_PATH=models/best_model.pkl
+MODEL_VERSION=1.0.0
+PREDICTION_THRESHOLD=0.5
+
+# Monitoring Configuration
+PROMETHEUS_PORT=8001
+GRAFANA_PORT=3000
+LOG_LEVEL=INFO
+
+# Security
+SECRET_KEY=your_secret_key_here
+JWT_SECRET_KEY=your_jwt_secret_here
+CORS_ORIGINS=["http://localhost:3000", "http://localhost:8000"]
+
+# Email Configuration (for alerts)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USERNAME=your_email@gmail.com
+SMTP_PASSWORD=your_app_password
+ALERT_EMAIL=admin@yourcompany.com
+
+# Slack Configuration (for notifications)
+SLACK_WEBHOOK_URL=https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK
+SLACK_CHANNEL=#ml-alerts
+
+# Feature Flags
+ENABLE_DRIFT_DETECTION=true
+ENABLE_AUTO_RETRAINING=false
+ENABLE_A_B_TESTING=false
+
